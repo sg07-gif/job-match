@@ -1,7 +1,10 @@
 import type { Job, JobInput } from './types'
 
+// Empty in development and Docker (nginx forwards /api). On Render set VITE_API_BASE to the backend URL.
+const BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '')
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${BASE}/api${path}`, {
     headers: { 'Content-Type': 'application/json' },
     ...init,
   })

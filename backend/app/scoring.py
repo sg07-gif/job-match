@@ -4,6 +4,7 @@ The agent must return a validated JobScore. If the model's answer does not fit t
 schema, Pydantic AI asks the model again (retries). If the primary model fails at the
 API level (for example it was retired), FallbackModel switches to the second model.
 """
+import os
 from pathlib import Path
 
 from pydantic_ai import Agent
@@ -34,6 +35,10 @@ def build_agent(model=None) -> Agent[None, JobScore]:
 
 
 def load_profile(path: str | None = None) -> str:
+    # On hosting platforms without files, the profile text can come from an environment variable.
+    text = os.getenv("JOBMATCH_PROFILE")
+    if text and path is None:
+        return text
     p = Path(path or settings.profile_path)
     if not p.exists():
         raise FileNotFoundError(f"Profile file not found: {p}. Set JOBMATCH_PROFILE_PATH.")

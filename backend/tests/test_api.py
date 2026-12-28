@@ -87,3 +87,9 @@ def test_delete_job(client):
     job_id = client.post("/api/jobs", json=JOB).json()["id"]
     assert client.delete(f"/api/jobs/{job_id}").status_code == 204
     assert client.get(f"/api/jobs/{job_id}").status_code == 404
+
+
+def test_profile_from_environment(monkeypatch):
+    from app.scoring import load_profile
+    monkeypatch.setenv("JOBMATCH_PROFILE", "Java, Spring Boot")
+    assert load_profile() == "Java, Spring Boot"
