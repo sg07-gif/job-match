@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      # Set GROQ_API_KEY in a .env file next to this file. Use JOBMATCH_MODEL=demo to run without a key.
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      JOBMATCH_MODEL: ${JOBMATCH_MODEL:-groq:openai/gpt-oss-120b}
+      JOBMATCH_FALLBACK_MODEL: ${JOBMATCH_FALLBACK_MODEL:-groq:llama-3.3-70b-versatile}
+    volumes:
+      - ./data:/data
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend

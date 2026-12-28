@@ -1,0 +1,1 @@
+Java, Spring Boot, microservices, AWS, Docker, Kubernetes, Angular, TypeScript, Python.
